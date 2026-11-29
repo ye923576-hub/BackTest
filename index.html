@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TRX BET | 777 BIGWIN - 1500 Count Ratio</title>
+    <title>777 BIG WIN | TRX AI - 1500 Count Ratio</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
@@ -20,170 +20,395 @@
         .dashboard { width:100%; height:100%; background:#0b111e; display:flex; flex-direction:column; }
         .chart-fullscreen { flex:1; display:flex; flex-direction:column; background:#0b111e; position:relative; min-height:0; }
 
-        /* TOP HEADER */
         .chart-header {
             display:flex; justify-content:space-between; align-items:center;
-            padding:10px 14px; background:#111827; border-bottom:1px solid #1e293b;
+            padding:8px 12px; background:#131b2e; border-bottom:1px solid #1e293b;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
             flex-shrink:0; gap:8px;
         }
-        .chart-title { font-size:0.95rem; font-weight:900; color:#facc15; display:flex; align-items:center; gap:6px; }
+        .chart-title { font-size:0.95rem; font-weight:900; color:#facc15; display:flex; align-items:center; gap:6px; text-shadow:0 2px 4px rgba(0,0,0,0.4); }
         .balance-display {
-            background:#0f172a; padding:4px 10px; border-radius:40px;
-            border:1px solid #00bfa5; color:#00e676; font-weight:700; font-size:0.75rem;
-            display:flex; align-items:center; gap:5px;
-        }
-        .balance-display i { color:#facc15; }
-        .balance-amount { font-size:0.88rem; font-weight:900; color:#fff; }
-        .history-btn {
-            background:#1e293b; border:1px solid #334155; color:#cbd5e1;
-            padding:5px 11px; border-radius:30px; cursor:pointer; font-size:0.72rem; font-weight:700;
-            display:flex; align-items:center; gap:5px;
-        }
-
-        /* MAIN CONTENT */
-        .center-info { flex:1; display:flex; flex-direction:column; align-items:center; gap:10px; padding:10px 14px; overflow-y:auto; }
-        .ui-container { width:100%; max-width:440px; display:flex; flex-direction:column; gap:10px; }
-
-        .top-title-bar { display:flex; justify-content:space-between; align-items:center; padding:2px; }
-        .main-heading { font-size:1.1rem; font-weight:900; color:#facc15; line-height:1.25; }
-        .main-heading small { display:block; font-size:0.7rem; color:#94a3b8; font-weight:700; font-family:'Courier New', monospace; }
-        .live-clock-pill {
-            background:#1e293b; border:1px solid #334155; padding:5px 10px; border-radius:10px;
-            font-family:'Courier New', monospace; font-size:0.85rem; font-weight:800; color:#e2e8f0;
+            background: linear-gradient(145deg, #0d1322, #141d33);
+            padding:4px 10px; border-radius:30px;
+            border: 1px solid rgba(0, 191, 165, 0.4);
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5), inset -2px -2px 5px rgba(255,255,255,0.05);
+            color:#00e676; font-weight:700; font-size:0.75rem;
             display:flex; align-items:center; gap:6px;
         }
-        .live-dot { width:7px; height:7px; background:#10b981; border-radius:50%; animation:blinkLive 1.2s infinite; }
+        .balance-display i { color:#facc15; }
+        .balance-amount { font-size:0.85rem; font-weight:900; color:#fff; text-shadow:0 0 10px rgba(0,230,118,0.4); }
+        .history-btn {
+            background: linear-gradient(145deg, #182238, #111a2e);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.4), -1px -1px 4px rgba(255,255,255,0.05);
+            color:#cbd5e1; padding:5px 10px; border-radius:20px; cursor:pointer; font-size:0.72rem; font-weight:700;
+            display:flex; align-items:center; gap:5px; transition: all 0.2s;
+        }
+        .history-btn:active { transform: scale(0.95); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.6); }
+
+        .center-info { flex:1; display:flex; flex-direction:column; align-items:center; padding:6px 12px; overflow-y:auto; }
+        .ui-container { width:100%; max-width:440px; display:flex; flex-direction:column; gap:6px; }
+
+        .top-title-bar { display:flex; justify-content:space-between; align-items:center; padding:0 2px; }
+        .main-heading { font-size:1.05rem; font-weight:900; color:#facc15; line-height:1.2; text-shadow:0 2px 5px rgba(0,0,0,0.5); }
+        .main-heading small { display:block; font-size:0.68rem; color:#94a3b8; font-weight:700; font-family:'Courier New', monospace; }
+        .live-clock-pill {
+            background: linear-gradient(145deg, #162035, #10182b);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4);
+            padding:4px 10px; border-radius:10px;
+            font-family:'Courier New', monospace; font-size:0.8rem; font-weight:800; color:#e2e8f0;
+            display:flex; align-items:center; gap:5px;
+        }
+        .live-dot { width:7px; height:7px; background:#10b981; border-radius:50%; box-shadow:0 0 8px #10b981; animation:blinkLive 1.2s infinite; }
         @keyframes blinkLive { 0%{opacity:0.3;transform:scale(0.8);} 100%{opacity:1;transform:scale(1.2);} }
 
-        /* TIMER CARD */
-        .timer-box-card { background:#161e2e; border:1px solid #263147; border-radius:12px; padding:10px 12px 0 12px; overflow:hidden; }
-        .timer-box-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-        .timer-label-left { display:flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:700; color:#f1f5f9; }
+        .timer-box-card {
+            background: linear-gradient(145deg, #182238, #121929);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 8px 12px 0 12px;
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.4), -2px -2px 8px rgba(255,255,255,0.03);
+            overflow: hidden;
+        }
+        .timer-box-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+        .timer-label-left { display:flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:800; color:#f1f5f9; }
         .timer-circle {
-            width:32px; height:32px; border-radius:50%; border:2.5px solid #facc15;
-            display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.9rem;
-            color:#facc15; font-family:'Courier New', monospace; background:rgba(250,204,21,0.08);
+            width:32px; height:32px; border-radius:50%;
+            border: 2px solid #facc15;
+            box-shadow: 0 0 8px rgba(250,204,21,0.3), inset 2px 2px 4px rgba(0,0,0,0.4);
+            display:flex; align-items:center; justify-content:center; font-weight:900; font-size:0.88rem;
+            color:#facc15; font-family:'Courier New', monospace; background:rgba(250,204,21,0.1);
         }
         .timer-circle.warning { border-color:#fb923c; color:#fb923c; }
         .timer-circle.danger { border-color:#ef4444; color:#ef4444; animation:pulse 0.6s infinite; }
         @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
-        .timer-progress-track { margin:0 -12px; height:3px; background:#1e293b; width:calc(100% + 24px); }
-        .timer-progress-fill { height:100%; width:100%; background:linear-gradient(90deg, #ef4444, #f97316, #eab308); transition:width 0.9s linear; }
+        .timer-progress-track { margin:0 -12px; height:3px; background:#0f172a; width:calc(100% + 24px); }
+        .timer-progress-fill { height:100%; width:100%; background:linear-gradient(90deg, #ef4444, #f97316, #eab308); transition:width 0.9s linear; box-shadow:0 0 6px #facc15; }
 
-        /* LAST RESULT - ၇ လုံးပြရန်နှင့် ပိုမိုကြီးမားစေရန် ပြုပြင်ထားခြင်း */
-        .last-result-banner { background:linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%); border:1.5px solid #3b82f6; border-radius:14px; padding:12px 14px; }
-        .lrb-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-        .lrb-title { font-size:0.85rem; font-weight:800; color:#facc15; display:flex; align-items:center; gap:6px; }
-        .lrb-badge { background:rgba(255,255,255,0.18); color:#fff; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; }
-        .lrb-balls-row { display:flex; justify-content:center; align-items:center; gap:8px; }
+        .last-result-banner {
+            background: linear-gradient(145deg, #1d4ed8, #173fa3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 8px 12px;
+            box-shadow: 4px 4px 14px rgba(29, 78, 216, 0.35), -2px -2px 8px rgba(255,255,255,0.08);
+        }
+        .lrb-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+        .lrb-title { font-size:0.82rem; font-weight:800; color:#facc15; display:flex; align-items:center; gap:5px; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
+        .lrb-badge { background:rgba(255,255,255,0.2); color:#fff; font-size:0.62rem; font-weight:800; padding:1px 6px; border-radius:4px; }
+        .lrb-balls-row { display:flex; justify-content:center; align-items:center; gap:6px; }
         .res-ball {
-            width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-            font-size:1.15rem; font-weight:900; color:#fff; box-shadow:0 4px 12px rgba(0,0,0,0.4);
+            width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+            font-size:1.05rem; font-weight:900; color:#fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 2px 2px 4px rgba(255,255,255,0.4), inset -2px -2px 4px rgba(0,0,0,0.4);
         }
-        .res-ball.red { background:radial-gradient(circle at 30% 30%, #f87171, #dc2626); }
-        .res-ball.blue { background:radial-gradient(circle at 30% 30%, #60a5fa, #2563eb); }
+        .res-ball.red { background: radial-gradient(circle at 35% 35%, #f87171, #dc2626); }
+        .res-ball.blue { background: radial-gradient(circle at 35% 35%, #60a5fa, #2563eb); }
 
-        /* MULTI-PATTERN CARD */
-        .ai-estimate-card { background:linear-gradient(145deg, #6b21a8 0%, #4c1d95 100%); border:1px solid #9333ea; border-radius:12px; padding:10px 12px; }
-        .ai-card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-        .ai-card-title { font-size:0.85rem; font-weight:800; color:#facc15; display:flex; align-items:center; gap:6px; }
-        .multi-pattern-list { display:flex; flex-direction:column; gap:6px; }
-        .mp-row {
-            background:rgba(15, 23, 42, 0.65); border:1px solid rgba(255,255,255,0.12);
-            border-radius:8px; padding:7px 10px; display:flex; align-items:center; justify-content:space-between; font-size:0.75rem;
+        .ai-number-grid {
+            background: linear-gradient(145deg, #6b21a8 0%, #4c1d95 100%);
+            border: 1px solid #9333ea;
+            border-radius: 12px;
+            padding: 10px 12px;
+            box-shadow: 4px 4px 14px rgba(107, 33, 168, 0.35), -2px -2px 8px rgba(255,255,255,0.06);
         }
-        .mp-left { display:flex; align-items:center; gap:8px; }
-        .mp-tag { font-weight:900; color:#facc15; background:rgba(250,204,21,0.15); padding:2px 6px; border-radius:4px; font-size:0.7rem; width:28px; text-align:center; }
-        .mp-pattern-text { font-family:monospace; font-weight:800; color:#fff; letter-spacing:1px; }
+        .ai-number-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .ai-number-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #facc15;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+        .ai-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .ai-slot {
+            background: rgba(30, 27, 75, 0.65);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 12px 4px 7px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            margin-top: 6px;
+        }
+        .ai-slot-badge {
+            position: absolute;
+            top: -8px;
+            right: 4px;
+            background: #facc15;
+            color: #0f172a;
+            font-size: 0.55rem;
+            font-weight: 900;
+            padding: 1px 5px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+        .ai-slot-ball {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #c084fc, #7e22ce);
+            color: #fff;
+            font-weight: 900;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+        .ai-slot-rank {
+            font-size: 0.65rem;
+            color: #cbd5e1;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+        .ai-slot-bar {
+            width: 75%;
+            height: 3px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 3px;
+        }
+        .ai-slot-bar-fill {
+            height: 100%;
+            background: #34d399;
+        }
+        .ai-slot-pct {
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .ai-estimate-card {
+            background: linear-gradient(145deg, #7e22ce, #581c87);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 8px 10px;
+            box-shadow: 4px 4px 14px rgba(126, 34, 206, 0.35), -2px -2px 8px rgba(255,255,255,0.06);
+        }
+        .ai-card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+        .ai-card-title { font-size:0.82rem; font-weight:800; color:#facc15; display:flex; align-items:center; gap:5px; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
+        .multi-pattern-list { display:flex; flex-direction:column; gap:5px; }
+        .mp-row {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 5px 10px;
+            display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem;
+            box-shadow: inset 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .mp-left { display:flex; align-items:center; gap:6px; }
+        .mp-tag { font-weight:900; color:#facc15; background:rgba(250,204,21,0.2); padding:2px 5px; border-radius:4px; font-size:0.68rem; width:28px; text-align:center; }
+        .mp-pattern-text { font-family:monospace; font-weight:900; color:#fff; letter-spacing:1px; }
         .mp-right { display:flex; align-items:center; gap:8px; }
-        .mp-stats { color:#cbd5e1; font-size:0.68rem; text-align:right; }
-        .mp-maxlose { background:rgba(239,68,68,0.2); border:1px solid rgba(239,68,68,0.4); color:#f87171; padding:2px 5px; border-radius:4px; font-weight:800; font-size:0.65rem; }
-        .mp-sig-pill { padding:2px 7px; border-radius:5px; font-weight:900; font-size:0.7rem; text-transform:uppercase; min-width:48px; text-align:center; }
-        .mp-sig-pill.big { background:#16a34a; color:#fff; }
-        .mp-sig-pill.small { background:#dc2626; color:#fff; }
+        .mp-stats { color:#cbd5e1; font-size:0.68rem; text-align:right; font-weight:600; }
+        .mp-maxlose { background:rgba(239,68,68,0.25); border:1px solid rgba(239,68,68,0.4); color:#f87171; padding:1px 5px; border-radius:4px; font-weight:800; font-size:0.62rem; }
+        .mp-sig-pill { padding:2px 7px; border-radius:4px; font-weight:900; font-size:0.68rem; text-transform:uppercase; min-width:46px; text-align:center; }
+        .mp-sig-pill.big { background:linear-gradient(135deg, #16a34a, #15803d); color:#fff; }
+        .mp-sig-pill.small { background:linear-gradient(135deg, #dc2626, #b91c1c); color:#fff; }
         .mp-sig-pill.wait { background:#334155; color:#94a3b8; }
 
-        /* RATIO CARD (1500 Count & Percentage) */
-        .bs-ratio-card { background:#161e2e; border:1px solid #263147; border-radius:12px; padding:10px 12px; }
-        .bs-ratio-header { font-size:0.8rem; font-weight:800; color:#facc15; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-        .bs-ratio-header small { color:#94a3b8; font-weight:600; font-size:0.68rem; }
+        .bs-ratio-card {
+            background: linear-gradient(145deg, #182238, #121929);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 8px 10px;
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.4), -2px -2px 8px rgba(255,255,255,0.03);
+        }
+        .bs-ratio-header { font-size:0.8rem; font-weight:800; color:#facc15; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
+        .bs-ratio-header small { color:#94a3b8; font-weight:700; font-size:0.68rem; font-family:monospace; }
         .bs-ratio-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-        .bs-box { border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:6px; }
-        .bs-box-big { background:#7f1d1d; border:1.5px solid #dc2626; }
-        .bs-box-small { background:#14532d; border:1.5px solid #16a34a; }
-        .bs-box.active-signal { transform:scale(1.02); box-shadow:0 0 14px rgba(250,204,21,0.4); border-color:#facc15; }
-        .bs-box-top { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:0.9rem; color:#fff; }
-        .bs-box-count { font-size:0.72rem; color:#cbd5e1; font-family:monospace; font-weight:700; }
-        .bs-box-bar { width:100%; height:6px; background:rgba(15,23,42,0.55); border-radius:10px; overflow:hidden; }
-        .bs-box-fill-big { height:100%; width:0%; background:#f87171; border-radius:10px; transition:width 0.4s ease; }
-        .bs-box-fill-small { height:100%; width:0%; background:#4ade80; border-radius:10px; transition:width 0.4s ease; }
+        .bs-box { border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:5px; transition: transform 0.2s; }
+        .bs-box-big {
+            background: linear-gradient(145deg, #991b1b, #7f1d1d);
+            border: 1.5px solid #f87171;
+            box-shadow: 3px 3px 10px rgba(153, 27, 27, 0.4), inset 2px 2px 4px rgba(255,255,255,0.2);
+        }
+        .bs-box-small {
+            background: linear-gradient(145deg, #15803d, #14532d);
+            border: 1.5px solid #4ade80;
+            box-shadow: 3px 3px 10px rgba(21, 128, 61, 0.4), inset 2px 2px 4px rgba(255,255,255,0.2);
+        }
+        .bs-box.active-signal { transform:scale(1.02); box-shadow:0 0 12px rgba(250,204,21,0.6), inset 2px 2px 5px rgba(255,255,255,0.3); border-color:#facc15; }
+        .bs-box-top { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:0.88rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
+        .bs-box-count { font-size:0.7rem; color:#e2e8f0; font-family:monospace; font-weight:700; }
+        .bs-box-bar { width:100%; height:6px; background:rgba(0,0,0,0.4); border-radius:8px; overflow:hidden; box-shadow:inset 1px 1px 3px rgba(0,0,0,0.6); }
+        .bs-box-fill-big { height:100%; width:0%; background:linear-gradient(90deg, #f87171, #ef4444); border-radius:8px; transition:width 0.4s ease; }
+        .bs-box-fill-small { height:100%; width:0%; background:linear-gradient(90deg, #4ade80, #22c55e); border-radius:8px; transition:width 0.4s ease; }
 
-        /* BETTING PANEL */
-        .betting-panel { background:#111827; border-top:1px solid #1e293b; padding:10px 14px; display:flex; gap:10px; align-items:center; justify-content:center; flex-shrink:0; }
+        .betting-panel {
+            background: linear-gradient(180deg, #111827, #0d1322);
+            border-top: 1px solid #1e293b;
+            padding: 8px 12px;
+            display: flex; gap:10px; align-items:center; justify-content:center;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+            flex-shrink:0;
+        }
         .bet-actions { display:flex; gap:10px; flex:1; max-width:440px; }
-        .bet-btn { flex:1; padding:12px; border-radius:10px; border:none; font-size:0.9rem; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; text-transform:uppercase; }
-        .bet-btn-big { background:linear-gradient(135deg,#dc2626,#991b1b); color:#fff; }
-        .bet-btn-small { background:linear-gradient(135deg,#16a34a,#15803d); color:#fff; }
-        .bet-btn:disabled { opacity:0.35; cursor:not-allowed; filter:grayscale(1); }
+        .bet-btn {
+            flex:1; padding:10px; border-radius:10px; border:none; font-size:0.9rem; font-weight:900; cursor:pointer;
+            display:flex; align-items:center; justify-content:center; gap:6px; text-transform:uppercase;
+            transition: all 0.2s;
+        }
+        .bet-btn-big {
+            background: linear-gradient(145deg, #ef4444, #b91c1c);
+            color:#fff;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4), inset 2px 2px 4px rgba(255,255,255,0.3);
+        }
+        .bet-btn-small {
+            background: linear-gradient(145deg, #22c55e, #15803d);
+            color:#fff;
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4), inset 2px 2px 4px rgba(255,255,255,0.3);
+        }
+        .bet-btn:active { transform: scale(0.97); }
+        .bet-btn:disabled { opacity:0.35; cursor:not-allowed; filter:grayscale(1); box-shadow:none; }
 
-        /* MODALS & OVERLAYS */
         .bet-modal-overlay, .history-panel, #loginOverlay {
-            position:fixed; inset:0; background:rgba(0,0,0,0.75); backdrop-filter:blur(5px);
-            display:flex; align-items:center; justify-content:center; z-index:1001; visibility:hidden; opacity:0; transition:all 0.2s ease;
+            position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px);
+            display:flex; align-items:center; justify-content:center; z-index:1001; visibility:hidden; opacity:0; transition:all 0.25s ease;
         }
         .bet-modal-overlay.active, .history-panel.active, #loginOverlay.active { visibility:visible; opacity:1; }
-        #loginOverlay { background:rgba(11,17,30,0.95); }
-        .bet-modal, .history-card, .login-card { background:#161e2e; border-radius:16px; padding:16px; width:90%; max-width:380px; border:1px solid #334155; }
+        #loginOverlay { background:rgba(11,17,30,0.96); }
+
+        .bet-modal, .history-card, .login-card {
+            background: linear-gradient(145deg, #182238, #111a2e);
+            border-radius: 16px;
+            padding: 16px;
+            width: 90%; max-width: 360px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
         .login-card h2 { color:#facc15; margin-bottom:4px; font-weight:900; font-size:1.1rem; }
-        .login-card p { color:#94a3b8; margin-bottom:12px; font-size:0.78rem; }
-        .login-card label { display:block; color:#cbd5e1; font-weight:600; margin:8px 0 3px; font-size:0.7rem; }
-        .login-card input { width:100%; padding:9px 10px; background:#0f172a; border:1px solid #334155; border-radius:8px; color:#fff; font-size:0.85rem; outline:none; }
-        .login-btn { width:100%; margin-top:12px; padding:11px; background:linear-gradient(135deg,#facc15,#eab308); color:#0f172a; border:none; border-radius:8px; font-weight:900; font-size:0.85rem; cursor:pointer; text-transform:uppercase; }
-        .login-status, .error-text { text-align:center; font-size:0.75rem; margin-top:6px; }
-        .login-status { color:#facc15; } .error-text { color:#f87171; } .loading-text { color:#4ade80; font-size:0.7rem; margin-top:4px; text-align:center; }
+        .login-card p { color:#94a3b8; margin-bottom:10px; font-size:0.75rem; }
+        .login-card label { display:block; color:#cbd5e1; font-weight:700; margin:8px 0 3px; font-size:0.72rem; }
+        .login-card input {
+            width:100%; padding:9px 10px;
+            background: #0f172a;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #fff; font-size: 0.85rem; outline: none;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.6);
+        }
+        .login-btn {
+            width:100%; margin-top:12px; padding:10px;
+            background: linear-gradient(145deg, #facc15, #ca8a04);
+            color: #0f172a; border: none; border-radius: 8px;
+            font-weight: 900; font-size: 0.85rem; cursor: pointer; text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(250,204,21,0.35);
+        }
+        .login-status, .error-text { text-align:center; font-size:0.75rem; margin-top:6px; font-weight:600; }
+        .login-status { color:#facc15; } .error-text { color:#f87171; } .loading-text { color:#4ade80; font-size:0.72rem; margin-top:4px; text-align:center; }
 
         .modal-header-type { font-size:1.1rem; font-weight:900; text-align:center; margin-bottom:10px; text-transform:uppercase; }
         .modal-header-type.big { color:#f87171; } .modal-header-type.small { color:#4ade80; }
-        .quick-amounts { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:10px; }
-        .amount-btn { background:#1e293b; border:1px solid #334155; color:#fff; padding:7px 2px; font-weight:700; border-radius:6px; cursor:pointer; text-align:center; font-size:0.75rem; }
-        .amount-btn.selected { background:#facc15; color:#0f172a; border-color:#facc15; font-weight:900; }
-        .multiplier-zone { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#0f172a; padding:8px 10px; border-radius:8px; border:1px solid #1e293b; margin-bottom:8px; }
-        .mult-label { font-size:0.7rem; color:#94a3b8; font-weight:600; }
+        .quick-amounts { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin-bottom:10px; }
+        .amount-btn {
+            background: linear-gradient(145deg, #1e293b, #131b2e);
+            border: 1px solid rgba(255,255,255,0.08);
+            color:#fff; padding:6px 2px; font-weight:800; border-radius:6px; cursor:pointer; text-align:center; font-size:0.75rem;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .amount-btn.selected {
+            background: linear-gradient(145deg, #facc15, #ca8a04);
+            color:#0f172a; border-color:#facc15; font-weight:900;
+            box-shadow: 0 0 8px rgba(250,204,21,0.5);
+        }
+        .multiplier-zone { display:flex; align-items:center; justify-content:space-between; gap:6px; background:#0f172a; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); margin-bottom:8px; }
+        .mult-label { font-size:0.72rem; color:#94a3b8; font-weight:700; }
         .mult-controls { display:flex; align-items:center; gap:6px; }
-        .mult-btn { background:#1e293b; border:none; color:#fff; width:26px; height:26px; border-radius:50%; font-size:0.9rem; font-weight:700; cursor:pointer; }
-        .mult-value { font-family:monospace; font-size:0.9rem; font-weight:800; width:70px; text-align:center; background:#1e293b; border:1px solid #334155; border-radius:6px; padding:4px; color:#fff; outline:none; }
+        .mult-btn { background:#1e293b; border:1px solid rgba(255,255,255,0.1); color:#fff; width:26px; height:26px; border-radius:50%; font-size:0.9rem; font-weight:800; cursor:pointer; }
+        .mult-value { font-family:monospace; font-size:0.9rem; font-weight:900; width:65px; text-align:center; background:#131b2e; border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:4px; color:#fff; outline:none; }
         .mult-presets { display:flex; gap:4px; flex-wrap:wrap; margin:4px 0 8px 0; justify-content:center; }
-        .mult-preset { background:#1e293b; border:1px solid #334155; color:#cbd5e1; padding:3px 8px; border-radius:12px; font-size:0.68rem; font-weight:700; cursor:pointer; }
-        .mult-preset.active { background:#facc15; color:#0f172a; border-color:#facc15; }
-        .total-display-row { display:flex; justify-content:space-between; align-items:center; padding:8px 4px; border-top:1px solid #1e293b; margin-bottom:10px; }
-        .total-label { font-size:0.75rem; color:#94a3b8; } .total-val { font-size:1rem; font-weight:900; color:#facc15; font-family:monospace; }
+        .mult-preset {
+            background: linear-gradient(145deg, #1e293b, #131b2e);
+            border: 1px solid rgba(255,255,255,0.08);
+            color:#cbd5e1; padding:3px 8px; border-radius:10px; font-size:0.7rem; font-weight:800; cursor:pointer;
+        }
+        .mult-preset.active {
+            background: linear-gradient(145deg, #facc15, #ca8a04);
+            color:#0f172a; border-color:#facc15; font-weight:900;
+        }
+        .total-display-row { display:flex; justify-content:space-between; align-items:center; padding:8px 4px; border-top:1px solid rgba(255,255,255,0.08); margin-bottom:10px; }
+        .total-label { font-size:0.75rem; color:#94a3b8; font-weight:700; } .total-val { font-size:1rem; font-weight:900; color:#facc15; font-family:monospace; }
         .modal-actions { display:flex; gap:8px; }
-        .modal-btn { flex:1; padding:10px; border-radius:8px; border:none; font-weight:800; font-size:0.8rem; cursor:pointer; text-transform:uppercase; }
-        .modal-btn-cancel { background:#334155; color:#fff; } .modal-btn-confirm { background:#facc15; color:#0f172a; }
+        .modal-btn { flex:1; padding:10px; border-radius:8px; border:none; font-weight:900; font-size:0.8rem; cursor:pointer; text-transform:uppercase; }
+        .modal-btn-cancel { background: linear-gradient(145deg, #334155, #1e293b); color:#fff; }
+        .modal-btn-confirm { background: linear-gradient(145deg, #facc15, #ca8a04); color:#0f172a; }
 
         .toast-warning, .toast-success {
-            position:fixed; left:50%; transform:translateX(-50%); padding:9px 14px; border-radius:10px;
-            font-weight:800; font-size:0.8rem; z-index:2000; display:none; text-align:center; max-width:90%; bottom:75px;
+            position:fixed; left:50%; transform:translateX(-50%); padding:8px 14px; border-radius:10px;
+            font-weight:800; font-size:0.8rem; z-index:2000; display:none; text-align:center; max-width:90%; bottom:65px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
         }
-        .toast-warning { background:rgba(220,38,38,0.95); color:#fff; }
-        .toast-success { background:rgba(22,163,74,0.95); color:#fff; white-space:pre-line; }
+        .toast-warning { background:rgba(220,38,38,0.95); color:#fff; border:1px solid #f87171; }
+        .toast-success { background:rgba(22,163,74,0.95); color:#fff; white-space:pre-line; border:1px solid #4ade80; }
 
-        #resultPopup { position:fixed; z-index:1000; display:none; top:50%; left:50%; transform:translate(-50%,-50%); }
-        #resultPopup .result-inner { background:#161e2e; border-radius:16px; padding:16px 20px; border:1px solid #334155; box-shadow:0 30px 80px rgba(0,0,0,0.9); min-width:260px; text-align:center; }
-        .close-btn { margin-top:10px; background:#334155; border:none; color:#fff; padding:6px 20px; border-radius:30px; cursor:pointer; font-weight:700; }
+        #resultPopup {
+            position: fixed; z-index: 10000; display: none; top: 50%; left: 50%; transform: translate(-50%, -50%) !important; width: 280px; max-width: 85vw;
+        }
+        #resultPopup.show-popup { animation: premiumPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes premiumPopIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        #resultPopup .result-inner { border-radius: 18px; padding: 0; text-align: center; color: #fff; overflow: visible; background: transparent; }
+        #resultPopup.win-state .result-inner {
+            background: linear-gradient(180deg, #FF9A6C 0%, #E8543A 55%, #C73E2A 100%);
+            box-shadow: 0 20px 50px rgba(240, 100, 67, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+        }
+        #resultPopup.lose-state .result-inner {
+            background: linear-gradient(180deg, #8ECAE6 0%, #428BB8 55%, #2A6698 100%);
+            box-shadow: 0 20px 50px rgba(82, 160, 204, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+        }
+        #resultPopup .result-topline { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 12px 8px; }
+        #resultPopup .icon-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        #resultPopup.win-state .icon-circle { background: linear-gradient(145deg, #FFD54F, #FF8F00); color: #fff; }
+        #resultPopup.lose-state .icon-circle { background: linear-gradient(145deg, #90CAF9, #1565C0); color: #fff; }
+        #resultPopup .result-heading { text-align: left; }
+        #resultPopup .ribbon-text { font-size: 0.62rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; opacity: 0.9; }
+        #resultPopup #resultStatus { font-size: 1.2rem; font-weight: 900; line-height: 1.1; }
+        #resultPopup .result-row { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 10px 8px; }
+        #resultPopup .result-row .label { font-size: 0.62rem; font-weight: 800; opacity: 0.8; }
+        #resultPopup .result-row .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.68rem; font-weight: 900; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); }
+        #resultPopup .result-row .value.number { font-size: 1.25rem; font-weight: 900; min-width: 24px; }
+        #resultPopup .receipt-container { margin: 2px 12px 6px; border-radius: 10px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.15); overflow: hidden; }
+        #resultPopup .receipt-inner { padding: 8px 10px; }
+        #resultPopup .receipt-title { font-size: 0.6rem; font-weight: 800; opacity: 0.75; text-transform: uppercase; }
+        #resultPopup .receipt-amount { font-size: 1.35rem; font-weight: 900; margin: 2px 0; }
+        #resultPopup .receipt-period { display: flex; align-items: center; justify-content: space-between; font-size: 0.65rem; opacity: 0.9; font-weight: 700; }
+        #resultPopup .balance-change { font-size: 0.9rem; font-weight: 900; padding: 4px 12px 2px; }
+        #resultPopup .result-details { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 4px; gap: 6px; font-size: 0.68rem; }
+        #resultPopup .close-btn { width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 8px auto 14px; border: 2px solid rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.15); font-size: 15px; color: #fff; transition: all 0.3s; }
 
-        .history-card { max-height:70vh; overflow-y:auto; }
-        .history-card h3 { color:#fff; font-weight:800; margin-bottom:8px; text-align:center; font-size:0.95rem; }
-        .history-item { display:flex; justify-content:space-between; align-items:center; padding:6px 8px; background:#0f172a; border-radius:6px; margin-bottom:4px; border-left:3px solid #444; font-size:0.75rem; }
-        .history-close-btn { margin-top:8px; background:#334155; border:none; color:#fff; padding:7px 0; width:100%; border-radius:6px; font-weight:700; cursor:pointer; }
+        .history-card {
+            background: linear-gradient(145deg, #182238, #111a2e); border-radius: 16px; padding: 14px; width: 90%; max-width: 360px; border: 1px solid rgba(255,255,255,0.1); max-height: 70vh; overflow-y: auto;
+        }
+        .history-card h3 { color:#fff; font-weight:900; margin-bottom:8px; text-align:center; font-size:0.95rem; }
+        .history-item { display:flex; justify-content:space-between; align-items:center; padding:6px 8px; background:#0f172a; border-radius:6px; margin-bottom:5px; border-left:4px solid #444; font-size:0.75rem; font-weight:600; }
+        .history-close-btn { margin-top:8px; background: linear-gradient(145deg, #334155, #1e293b); border: none; color: #fff; padding: 8px 0; width: 100%; border-radius: 6px; font-weight: 800; cursor: pointer; }
         .history-empty { color:#64748b; text-align:center; padding:10px; font-size:0.75rem; }
     </style>
 </head>
 <body>
     <div id="loginOverlay" class="active">
         <div class="login-card">
-            <h2>🔐 TRX BET AI</h2>
-            <p>Enter credentials to login 777 BIGWIN</p>
+            <h2>🏆 777 BIG WIN AI</h2>
+            <p>777 Big Win ဖြင့် Login ဝင်ပါ (TRX 1Min)</p>
             <label>👤 Username (Phone)</label>
             <input type="text" id="loginUsername" placeholder="95xxxxxxxxx" inputmode="numeric" pattern="[0-9]*" autocomplete="tel">
             <label>🔑 Password</label>
@@ -197,20 +422,41 @@
 
     <div id="toastWarning" class="toast-warning">⚠️ ကျေးဇူးပြု၍ မြှောက်ကိန်း ထည့်ပါ</div>
     <div id="toastSuccess" class="toast-success">✅ အောင်မြင်ပါသည်</div>
-    <div id="resultPopup">
+
+    <div id="resultPopup" aria-live="polite">
         <div class="result-inner">
-            <div style="font-size:0.8rem;font-weight:700;color:#94a3b8;margin-bottom:4px;">🎯 Lottery Results</div>
-            <div id="resultStatus" style="font-size:0.9rem;font-weight:900;margin-bottom:4px;">--</div>
-            <div style="display:flex;justify-content:center;align-items:center;gap:8px;background:#0f172a;padding:6px 10px;border-radius:10px;margin-bottom:6px;">
-                <span id="resultColorBadge" style="padding:2px 8px;border-radius:20px;font-weight:800;font-size:0.65rem;">--</span>
-                <span id="resultNumberDisplay" style="font-size:1.2rem;font-weight:900;">0</span>
-                <span id="resultTitle" style="font-size:1rem;font-weight:900;">--</span>
+            <div class="result-topline">
+                <div class="icon-circle"><i class="fa-solid fa-trophy" id="popupIcon"></i></div>
+                <div class="result-heading">
+                    <div class="ribbon-text" id="ribbonLabel">RESULT</div>
+                    <div id="resultStatus">--</div>
+                </div>
             </div>
-            <div id="resultPeriod" style="font-size:0.68rem;color:#64748b;margin-bottom:6px;"></div>
-            <div id="resultBalanceChange" style="font-size:0.9rem;font-weight:900;"></div>
-            <button class="close-btn" onclick="closeResultPopup()">OK</button>
+            <div class="result-row">
+                <span class="label" id="popupPeriodLabel">Period</span>
+                <span class="badge" id="resultColorBadge">--</span>
+                <span class="badge" id="resultBadge">--</span>
+                <span class="value number" id="resultNumberDisplay">0</span>
+            </div>
+            <div class="receipt-container">
+                <div class="receipt-inner">
+                    <div class="receipt-title" id="receiptTitle">ရလဒ်</div>
+                    <div class="receipt-amount" id="receiptAmount">--</div>
+                    <div class="receipt-period">
+                        <span id="resultPeriodText">--</span>
+                        <span class="timer-badge"><i class="fa-regular fa-clock"></i> TRX 1MIN</span>
+                    </div>
+                </div>
+            </div>
+            <div class="balance-change" id="resultBalanceChange"></div>
+            <div class="result-details">
+                <span class="detail-item">Bet: <strong id="resultBetType">--</strong></span>
+                <span class="detail-item">Amount: <strong id="resultBetAmount">--</strong></span>
+            </div>
+            <button class="close-btn" onclick="closeResultPopup()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
         </div>
     </div>
+
     <div id="betModalOverlay" class="bet-modal-overlay">
         <div class="bet-modal">
             <div id="modalHeaderType" class="modal-header-type big">BET BIG</div>
@@ -247,20 +493,19 @@
             </div>
         </div>
     </div>
+
     <div class="dashboard" id="mainDashboard">
         <div class="chart-fullscreen">
             <div class="chart-header">
                 <div class="header-left-zone">
-                    <div class="chart-title"><i class="fa-solid fa-robot"></i> 777 BIGWIN</div>
+                    <div class="chart-title"><i class="fa-solid fa-crown" style="color:#facc15;"></i> 777 BIG WIN TRX</div>
                     <div class="balance-display" id="balanceDisplay" style="display:none;">
                         <i class="fa-solid fa-wallet"></i>
                         <span class="balance-amount" id="balanceAmount">0.00</span> ကျပ်
                     </div>
                 </div>
                 <div class="chart-controls">
-                    <button class="history-btn" id="historyToggleBtn">
-                        <i class="fa-regular fa-clock"></i> History
-                    </button>
+                    <button class="history-btn" id="historyToggleBtn"><i class="fa-regular fa-clock"></i> History</button>
                 </div>
             </div>
             <div class="center-info">
@@ -295,7 +540,7 @@
                                 <i class="fa-solid fa-clock-rotate-left"></i>
                                 <span>GAME LAST RESULT (7 Results)</span>
                             </div>
-                            <span class="lrb-badge">AUTO RESULT</span>
+                            <span class="lrb-badge">AUTO</span>
                         </div>
                         <div class="lrb-balls-row" id="last7BallsRow">
                             <div class="res-ball red">-</div>
@@ -307,6 +552,23 @@
                             <div class="res-ball blue">-</div>
                         </div>
                     </div>
+
+                    <div class="ai-number-grid">
+                        <div class="ai-number-header">
+                            <div class="ai-number-title">
+                                <i class="fa-solid fa-robot"></i>
+                                <span>AI Estimate (BS Pattern)</span>
+                            </div>
+                        </div>
+                        <div class="ai-slots-grid" id="aiSlotsGrid7L">
+                            <div class="ai-slot"><span class="ai-slot-badge">AI</span><div class="ai-slot-ball">-</div><div class="ai-slot-rank">1</div><div class="ai-slot-bar"><div class="ai-slot-bar-fill" style="width:0%"></div></div><div class="ai-slot-pct">0%</div></div>
+                            <div class="ai-slot"><span class="ai-slot-badge">AI</span><div class="ai-slot-ball">-</div><div class="ai-slot-rank">2</div><div class="ai-slot-bar"><div class="ai-slot-bar-fill" style="width:0%"></div></div><div class="ai-slot-pct">0%</div></div>
+                            <div class="ai-slot"><span class="ai-slot-badge">AI</span><div class="ai-slot-ball">-</div><div class="ai-slot-rank">3</div><div class="ai-slot-bar"><div class="ai-slot-bar-fill" style="width:0%"></div></div><div class="ai-slot-pct">0%</div></div>
+                            <div class="ai-slot"><span class="ai-slot-badge">AI</span><div class="ai-slot-ball">-</div><div class="ai-slot-rank">4</div><div class="ai-slot-bar"><div class="ai-slot-bar-fill" style="width:0%"></div></div><div class="ai-slot-pct">0%</div></div>
+                            <div class="ai-slot"><span class="ai-slot-badge">AI</span><div class="ai-slot-ball">-</div><div class="ai-slot-rank">5</div><div class="ai-slot-bar"><div class="ai-slot-bar-fill" style="width:0%"></div></div><div class="ai-slot-pct">0%</div></div>
+                        </div>
+                    </div>
+
                     <div class="ai-estimate-card">
                         <div class="ai-card-header">
                             <div class="ai-card-title">
@@ -344,7 +606,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
 
@@ -362,14 +623,17 @@
     </div>
     <div class="history-panel" id="historyPanel">
         <div class="history-card">
-            <h3>📜 Betting History             <button class="history-close-btn" id="historyCloseBtn">Close</button></h3>
+            <h3>📜 Betting History</h3>
             <div id="historyList"></div>
+            <button class="history-close-btn" id="historyCloseBtn">Close</button>
         </div>
     </div>
 <script>
     const API_BASE = "https://api.bigwinqaz.com/api/webapi/";
-    const STORAGE_HISTORY = "trx_bet_history";
-    const STORAGE_LOGIN = "trx_last_login";
+    const API_ORIGIN = "https://777bigwin.com";
+    
+    const STORAGE_HISTORY = "trx_bet_history_777_win";
+    const STORAGE_LOGIN = "trx_last_login_777_win";
     const MYANMAR_OFFSET = 6.5 * 60 * 60 * 1000;
 
     let authToken = "";
@@ -403,8 +667,84 @@
         setTimeout(() => { el.style.display = 'none'; }, 3000);
     }
 
+    function formatShortPeriod(p) {
+        const s = String(p || '');
+        if (s.length <= 8) return s;
+        return s.slice(-8);
+    }
+
     function closeResultPopup() {
-        document.getElementById('resultPopup').style.display = 'none';
+        const popup = document.getElementById('resultPopup');
+        popup.style.display = 'none';
+        popup.classList.remove('show-popup', 'win-state', 'lose-state');
+    }
+
+    function showResultPopup(period, number, result, betType, totalBetAmount) {
+        const popup = document.getElementById('resultPopup');
+        const isWin = result === betType;
+
+        popup.className = '';
+        popup.classList.add(isWin ? 'win-state' : 'lose-state', 'show-popup');
+
+        const statusEl = document.getElementById('resultStatus');
+        statusEl.innerText = isWin ? 'အနိုင်' : 'အရှုံး';
+        statusEl.className = isWin ? 'win' : 'lose';
+
+        document.getElementById('ribbonLabel').innerText = isWin ? 'အနိုင်ရှိပါသည်' : 'ရှုံးပါသည်';
+
+        const iconEl = document.getElementById('popupIcon');
+        iconEl.className = isWin ? 'fa-solid fa-trophy' : 'fa-solid fa-xmark';
+
+        let colorName = "", colorStyle = "";
+        if ([1, 3, 7, 9].includes(number)) {
+            colorName = "စိမ်း";
+            colorStyle = "background:linear-gradient(135deg,#00e676 0%,#00c853 100%);color:#fff;";
+        } else if ([2, 4, 6, 8].includes(number)) {
+            colorName = "နီ";
+            colorStyle = "background:linear-gradient(135deg,#ff1744 0%,#d50000 100%);color:#fff;";
+        } else if (number === 5) {
+            colorName = "ခရမ်း/စိမ်း";
+            colorStyle = "background:linear-gradient(90deg,#d500f9 50%,#00e676 50%);color:#fff;";
+        } else if (number === 0) {
+            colorName = "နီ/ခရမ်း";
+            colorStyle = "background:linear-gradient(90deg,#ff1744 50%,#d500f9 50%);color:#fff;";
+        }
+
+        document.getElementById('resultNumberDisplay').innerText = number;
+
+        const badge = document.getElementById('resultColorBadge');
+        badge.innerText = colorName || (number >= 5 ? "BIG" : "SMALL");
+        badge.setAttribute('style', colorStyle || (number >= 5 ? "background:#dc2626;color:#fff" : "background:#16a34a;color:#fff"));
+
+        const resultBadge = document.getElementById('resultBadge');
+        resultBadge.innerText = result;
+        resultBadge.className = 'badge ' + (result === 'BIG' ? 'big-result' : 'small-result');
+
+        document.getElementById('popupPeriodLabel').innerText = formatShortPeriod(period);
+        document.getElementById('receiptTitle').innerText = isWin ? 'အနိုင်ရရှိ' : 'ရလဒ်';
+
+        const winAmount = isWin ? (totalBetAmount * 1.96) : totalBetAmount;
+        const receiptAmt = document.getElementById('receiptAmount');
+        if (isWin) {
+            receiptAmt.innerText = 'K' + winAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        } else {
+            receiptAmt.innerText = number.toString();
+        }
+
+        document.getElementById('resultPeriodText').innerText = formatShortPeriod(period);
+
+        const bc = document.getElementById('resultBalanceChange');
+        const prefix = isWin ? '+' : '-';
+        const amount = isWin ? winAmount : totalBetAmount;
+        bc.innerHTML = `<span style="font-size:0.7rem;opacity:0.8;">${isWin ? 'ရရှိမှု' : 'ဆုံးရှုံးမှု'}</span> ${prefix}${amount.toFixed(2)} ကျပ်`;
+
+        document.getElementById('resultBetType').innerText = betType;
+        document.getElementById('resultBetAmount').innerText = totalBetAmount.toLocaleString() + ' ကျပ်';
+
+        popup.style.display = 'block';
+        popup.classList.remove('show-popup');
+        void popup.offsetWidth;
+        popup.classList.add('show-popup');
     }
 
     function calculateStreaks(outcomes, targetSide) {
@@ -424,47 +764,34 @@
     function calculate1500CountAndRatio(records) {
         const targetRecords = records.slice(-1500);
         const totalCount = targetRecords.length;
-
-        let bigCount = 0;
-        let smallCount = 0;
-
+        let bigCount = 0, smallCount = 0;
         targetRecords.forEach(r => {
-            if (r.number >= 5) {
-                bigCount++;
-            } else {
-                smallCount++;
-            }
+            if (r.number >= 5) bigCount++;
+            else smallCount++;
         });
-
         const bigPct = totalCount > 0 ? Math.round((bigCount / totalCount) * 100) : 0;
         const smallPct = totalCount > 0 ? (100 - bigPct) : 0;
 
         document.getElementById('totalCountLabel').innerText = `Total: ${totalCount} / 1500`;
         document.getElementById('bigCountText').innerText = `Count: ${bigCount}`;
         document.getElementById('smallCountText').innerText = `Count: ${smallCount}`;
-
         document.getElementById('bigPctText').innerText = `${bigPct}%`;
         document.getElementById('smallPctText').innerText = `${smallPct}%`;
-
         document.getElementById('bigPctBar').style.width = `${bigPct}%`;
         document.getElementById('smallPctBar').style.width = `${smallPct}%`;
 
-        const bigBox = document.getElementById('bigRatioBox');
-        const smallBox = document.getElementById('smallRatioBox');
-
-        bigBox.classList.toggle('active-signal', bigCount >= smallCount);
-        smallBox.classList.toggle('active-signal', smallCount > bigCount);
+        document.getElementById('bigRatioBox').classList.toggle('active-signal', bigCount >= smallCount);
+        document.getElementById('smallRatioBox').classList.toggle('active-signal', smallCount > bigCount);
     }
 
     function analyzeAllBSPatternsOriginalLogic() {
         const container = document.getElementById('multiPatternList');
-
         const records = Array.from(trxHistoryMap.values()).sort((a, b) =>
             String(a.issueNumber).localeCompare(String(b.issueNumber))
         );
 
         if (records.length < 15) {
-            container.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:0.75rem;padding:10px;">Data စုဆောင်းနေဆဲပါ... (${records.length}/15)</div>`;
+            container.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:0.72rem;padding:6px;">Data စုဆောင်းနေဆဲပါ... (${records.length}/15)</div>`;
             return;
         }
 
@@ -476,7 +803,6 @@
         });
 
         let htmlContent = '';
-
         for (let selectedPatternLen = 2; selectedPatternLen <= 7; selectedPatternLen++) {
             if (sequence.length <= selectedPatternLen + 5) continue;
 
@@ -502,7 +828,6 @@
                 for (let j = 0; j < selectedPatternLen; j++) {
                     pat += sequence[i + j].side;
                 }
-
                 if (pat === currentPat) {
                     outcomes.push(sequence[i + selectedPatternLen]);
                 }
@@ -512,14 +837,8 @@
             if (total < 3) {
                 htmlContent += `
                     <div class="mp-row">
-                        <div class="mp-left">
-                            <span class="mp-tag">${selectedPatternLen}L</span>
-                            <span class="mp-pattern-text">${currentPat}</span>
-                        </div>
-                        <div class="mp-right">
-                            <span class="mp-stats">တွေ့ရှိမှုနည်း (${total})</span>
-                            <span class="mp-sig-pill wait">WAIT</span>
-                        </div>
+                        <div class="mp-left"><span class="mp-tag">${selectedPatternLen}L</span><span class="mp-pattern-text">${currentPat}</span></div>
+                        <div class="mp-right"><span class="mp-stats">နည်း (${total})</span><span class="mp-sig-pill wait">WAIT</span></div>
                     </div>`;
                 continue;
             }
@@ -528,41 +847,107 @@
                 const matchedCount = outcomes.filter((o) => o.side === targetSide).length;
                 const winRate = (matchedCount / total) * 100;
                 const streak = calculateStreaks(outcomes, targetSide);
-                return {
-                    side: targetSide,
-                    betSide: targetSide === "B" ? "BIG" : "SMALL",
-                    total,
-                    matchedCount,
-                    winRate,
-                    maxLose: streak.maxLose
-                };
+                return { side: targetSide, betSide: targetSide === "B" ? "BIG" : "SMALL", total, matchedCount, winRate, maxLose: streak.maxLose };
             });
 
-            candidates.sort((a, b) => {
-                if (a.maxLose !== b.maxLose) return a.maxLose - b.maxLose;
-                return b.winRate - a.winRate;
-            });
-
+            candidates.sort((a, b) => (a.maxLose !== b.maxLose ? a.maxLose - b.maxLose : b.winRate - a.winRate));
             const best = candidates[0];
             const winRatePct = Math.round(best.winRate);
 
             htmlContent += `
                 <div class="mp-row">
-                    <div class="mp-left">
-                        <span class="mp-tag">${selectedPatternLen}L</span>
-                        <span class="mp-pattern-text">${currentPat}</span>
-                    </div>
+                    <div class="mp-left"><span class="mp-tag">${selectedPatternLen}L</span><span class="mp-pattern-text">${currentPat}</span></div>
                     <div class="mp-right">
-                        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;">
                             <span class="mp-stats">${best.matchedCount}/${best.total} (${winRatePct}%)</span>
-                            <span class="mp-maxlose"><i class="fa-solid fa-triangle-exclamation"></i> Max Lose: ${best.maxLose}</span>
+                            <span class="mp-maxlose">Max Lose: ${best.maxLose}</span>
                         </div>
                         <span class="mp-sig-pill ${best.betSide === "BIG" ? "big" : "small"}">${best.betSide}</span>
                     </div>
                 </div>`;
         }
-
         container.innerHTML = htmlContent;
+    }
+
+    function analyzeBSPatternPredictionFixed7L() {
+        const selectedPatternLen = 7;
+        const slotsGrid = document.getElementById('aiSlotsGrid7L');
+        if (!slotsGrid) return;
+
+        const records = Array.from(trxHistoryMap.values()).sort((a, b) =>
+            String(a.issueNumber).localeCompare(String(b.issueNumber))
+        );
+
+        if (records.length <= selectedPatternLen + 5) {
+            slotsGrid.innerHTML = renderEmptyAiSlots7L();
+            return;
+        }
+
+        const sequence = records.map((r) => {
+            const num = parseInt(r.number, 10);
+            return { issue: String(r.issueNumber), num: num, side: num >= 5 ? "B" : "S" };
+        });
+
+        let currentPat = "";
+        for (let i = sequence.length - selectedPatternLen; i < sequence.length; i++) {
+            currentPat += sequence[i].side;
+        }
+
+        const outcomes = [];
+        for (let i = 0; i <= sequence.length - selectedPatternLen - 1; i++) {
+            let isContinuous = true;
+            for (let k = 0; k < selectedPatternLen; k++) {
+                const currIssue = BigInt(sequence[i + k].issue);
+                const nextIssue = BigInt(sequence[i + k + 1].issue);
+                if (nextIssue - currIssue !== 1n && !String(nextIssue).endsWith("0001")) {
+                    isContinuous = false;
+                    break;
+                }
+            }
+            if (!isContinuous) continue;
+
+            let pat = "";
+            for (let j = 0; j < selectedPatternLen; j++) {
+                pat += sequence[i + j].side;
+            }
+
+            if (pat === currentPat) {
+                outcomes.push(sequence[i + selectedPatternLen]);
+            }
+        }
+
+        const total = outcomes.length;
+        if (total < 3) {
+            slotsGrid.innerHTML = renderEmptyAiSlots7L();
+            return;
+        }
+
+        const numCounts = Array(10).fill(0);
+        outcomes.forEach(o => {
+            if (o.num >= 0 && o.num <= 9) numCounts[o.num]++;
+        });
+        const rankedNums = numCounts
+            .map((count, digit) => ({ digit, count, pct: Math.round((count / total) * 100) }))
+            .sort((a, b) => b.count - a.count)
+            .slice(0, 5);
+
+        slotsGrid.innerHTML = rankedNums.map((item, idx) => `
+            <div class="ai-slot">
+                <span class="ai-slot-badge">AI</span>
+                <div class="ai-slot-ball">${item.digit}</div>
+                <div class="ai-slot-rank">${idx + 1}</div>
+                <div class="ai-slot-bar"><div class="ai-slot-bar-fill" style="width:${Math.min(100, item.pct * 3)}%"></div></div>
+                <div class="ai-slot-pct">${item.pct}%</div>
+            </div>
+        `).join('');
+    }
+
+    function renderEmptyAiSlots7L() {
+        let html = '';
+        for (let i = 0; i < 5; i++) {
+            html += `<div class="ai-slot"><span class="ai-slot-badge">AI</span><div class="ai-slot-ball">-</div><div class="ai-slot-rank">${i + 1}</div><div class="ai-slot-bar"><div class="ai-slot-bar-fill" style="width:0%"></div></div><div class="ai-slot-pct">0%</div></div>`;
+        }
+        return html;
     }
 
     function generateSignature(data) {
@@ -575,13 +960,25 @@
         return CryptoJS.MD5(JSON.stringify(f)).toString().toUpperCase();
     }
 
-    function apiHeaders() {
+    function buildSignedPayload(base) {
+        const payload = { ...base };
+        payload.random = CryptoJS.lib.WordArray.random(16).toString(CryptoJS.enc.Hex);
+        payload.signature = generateSignature(payload);
+        payload.timestamp = Math.floor(Date.now() / 1000);
+        return payload;
+    }
+
+    function getApiHeaders(extra = {}) {
         return {
             'Content-Type': 'application/json;charset=UTF-8',
-            'Accept': 'application/json',
-            'Authorization': `Bearer ${authToken}`
+            'Accept': 'application/json, text/plain, */*',
+            'Origin': API_ORIGIN,
+            'Referer': API_ORIGIN + '/',
+            ...extra
         };
     }
+
+    function apiHeaders() { return getApiHeaders({ 'Authorization': `Bearer ${authToken}` }); }
 
     async function performLogin(username, password) {
         const statusEl = document.getElementById('loginStatus');
@@ -589,41 +986,32 @@
         const errorEl = document.getElementById('loginError');
         const loginBtn = document.getElementById('loginBtn');
 
-        statusEl.innerText = '⏳ Logging in...';
+        statusEl.innerText = '⏳ Login ဝင်နေသည်...';
         progressEl.style.display = 'none';
         errorEl.innerText = '';
         loginBtn.disabled = true;
 
         try {
-            const payload = {
-                username, pwd: password, phonetype: 1, logintype: "mobile", packId: "",
-                deviceId: "5dcab3e06db88a206975e91ea6ac7c87", language: 7,
-                random: CryptoJS.lib.WordArray.random(16).toString(CryptoJS.enc.Hex)
-            };
-            payload.signature = generateSignature(payload);
-            payload.timestamp = Math.floor(Date.now() / 1000);
-
-            const res = await fetch(API_BASE + "Login", {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json;charset=UTF-8', 'Accept': 'application/json' },
-                body: JSON.stringify(payload)
+            const payload = buildSignedPayload({
+                username, pwd: password, phonetype: 1, logintype: "mobile", packId: "", deviceId: "5dcab3e06db88a206975e91ea6ac7c87", language: 7
             });
+
+            const res = await fetch(API_BASE + "Login", { method: 'POST', headers: getApiHeaders(), body: JSON.stringify(payload) });
             const data = await res.json();
 
             if (data.code !== 0) {
-                statusEl.innerText = '❌ Login failed: ' + (data.msg || 'unknown');
-                errorEl.innerText = 'Please check credentials.';
+                statusEl.innerText = '❌ Login မအောင်မြင်ပါ';
+                errorEl.innerText = data.msg || 'အကောင့်/စကားဝှက် မှားယွင်းနေပါသည်။';
                 loginBtn.disabled = false;
                 return false;
             }
 
             authToken = data.data.token;
-            localStorage.setItem(STORAGE_LOGIN, JSON.stringify({ username, password }));
-            statusEl.innerText = '✅ Login success. Fetching data...';
+            try { localStorage.setItem(STORAGE_LOGIN, JSON.stringify({ username, password })); } catch (e) {}
+            statusEl.innerText = '✅ Login အောင်မြင်သည်...';
 
             await refreshBalance();
             progressEl.style.display = 'block';
-            progressEl.innerText = 'Loading history data (up to 1500+)...';
             await fetchAllTRXHistory(progressEl, statusEl);
 
             document.getElementById('loginOverlay').classList.remove('active');
@@ -632,7 +1020,8 @@
             loginBtn.disabled = false;
             return true;
         } catch (e) {
-            statusEl.innerText = '⚠️ Network error: ' + e.message;
+            statusEl.innerText = '⚠️ Network error';
+            errorEl.innerText = 'VPN ဖွင့်ပြီး ပြန်စမ်းပါ။';
             loginBtn.disabled = false;
             return false;
         }
@@ -641,11 +1030,8 @@
     async function refreshBalance() {
         if (!authToken) return;
         try {
-            const res = await fetch(API_BASE + "GetBalance", {
-                method: 'POST',
-                headers: apiHeaders(),
-                body: JSON.stringify({ language: 7, random: "2bd6857049ee4aab854ebd14b0329913", signature: "66D8663148FC013C20F2DD8CF2ED2FE6", timestamp: 1781942853 })
-            });
+            const payload = buildSignedPayload({ language: 7 });
+            const res = await fetch(API_BASE + "GetBalance", { method: 'POST', headers: apiHeaders(), body: JSON.stringify(payload) });
             const data = await res.json();
             if (data.code === 0) {
                 localBalance = parseFloat(data.data.amount) || 0;
@@ -653,6 +1039,7 @@
             }
         } catch (e) {}
     }
+
     function updateLast7Balls(games) {
         if (!games || games.length === 0) return;
         const last7 = games.slice(-7);
@@ -660,8 +1047,7 @@
         let html = '';
         last7.forEach(g => {
             const num = parseInt(g.number, 10);
-            const colorClass = num >= 5 ? 'red' : 'blue';
-            html += `<div class="res-ball ${colorClass}">${num}</div>`;
+            html += `<div class="res-ball ${num >= 5 ? 'red' : 'blue'}">${num}</div>`;
         });
         container.innerHTML = html;
     }
@@ -669,13 +1055,8 @@
     async function fetchTRXData() {
         if (!authToken) return;
         try {
-            const payload = { pageSize: 20, pageNo: 1, typeId: 13, language: 7, random: CryptoJS.lib.WordArray.random(16).toString(CryptoJS.enc.Hex) };
-            payload.signature = generateSignature(payload);
-            payload.timestamp = Math.floor(Date.now() / 1000);
-
-            const res = await fetch(API_BASE + "GetTRXNoaverageEmerdList", {
-                method: 'POST', headers: apiHeaders(), body: JSON.stringify(payload)
-            });
+            const payload = buildSignedPayload({ pageSize: 20, pageNo: 1, typeId: 13, language: 7 });
+            const res = await fetch(API_BASE + "GetTRXNoaverageEmerdList", { method: 'POST', headers: apiHeaders(), body: JSON.stringify(payload) });
             const json = await res.json();
 
             if (json.code === 0 && json.data?.data?.gameslist?.length) {
@@ -688,32 +1069,31 @@
 
                     trxHistoryMap.set(String(period), { issueNumber: String(period), number: number });
 
-                    if (pendingBet && pendingBet.period === period) {
+                    if (pendingBet && String(pendingBet.period) === String(period)) {
                         const isWin = pendingBet.type === result;
-                        const winAmount = isWin ? (pendingBet.amount * 1.96) : -pendingBet.amount;
                         if (isWin) {
-                            localBalance += winAmount;
+                            localBalance += (pendingBet.amount * 1.96);
                             document.getElementById('balanceAmount').innerText = localBalance.toFixed(2);
                         }
                         showResultPopup(period, number, result, pendingBet.type, pendingBet.amount);
                         updateBetHistory(period, result, number);
                         pendingBet = null;
+                        refreshBalance();
                     }
                 }
 
                 updateLast7Balls(games);
+                calculate1500CountAndRatio(Array.from(trxHistoryMap.values()));
                 analyzeAllBSPatternsOriginalLogic();
+                analyzeBSPatternPredictionFixed7L();
 
                 const latest = games[games.length - 1];
                 if (latest) {
-                    const nextPeriod = (BigInt(latest.issueNumber) + 1n).toString();
-                    document.getElementById('nextPeriodDisplay').innerText = nextPeriod;
-
+                    document.getElementById('nextPeriodDisplay').innerText = (BigInt(latest.issueNumber) + 1n).toString();
                     const mt = getMyanmarTime();
                     const ts = new Date(mt);
                     ts.setSeconds(0); ts.setMilliseconds(0); ts.setMinutes(mt.getMinutes() + 1);
                     nextPeriodTimestamp = ts.getTime();
-
                     document.getElementById('lastUpdateTime').innerText = getMyanmarTime().toLocaleTimeString('en-GB');
                 }
             }
@@ -722,147 +1102,30 @@
 
     async function fetchAllTRXHistory(progressEl, statusEl) {
         try {
-            statusEl.innerText = '📥 Loading history (15+ pages)...';
             for (let page = 1; page <= 15; page++) {
-                const payload = { pageSize: 100, pageNo: page, typeId: 13, language: 7, random: CryptoJS.lib.WordArray.random(16).toString(CryptoJS.enc.Hex) };
-                payload.signature = generateSignature(payload);
-                payload.timestamp = Math.floor(Date.now() / 1000);
-                progressEl.innerText = `Fetching data (${page}/15 pages)...`;
-
-                const res = await fetch(API_BASE + "GetTRXNoaverageEmerdList", {
-                    method: 'POST', headers: apiHeaders(), body: JSON.stringify(payload)
-                });
+                const payload = buildSignedPayload({ pageSize: 100, pageNo: page, typeId: 13, language: 7 });
+                progressEl.innerText = `Loading history (${page}/15)...`;
+                const res = await fetch(API_BASE + "GetTRXNoaverageEmerdList", { method: 'POST', headers: apiHeaders(), body: JSON.stringify(payload) });
                 const json = await res.json();
                 if (json.code === 0 && json.data?.data?.gameslist?.length) {
                     for (const g of json.data.data.gameslist) {
                         trxHistoryMap.set(String(g.issueNumber), { issueNumber: String(g.issueNumber), number: parseInt(g.number, 10) });
                     }
                 } else break;
-                await new Promise(r => setTimeout(r, 40));
+                await new Promise(r => setTimeout(r, 60));
             }
-            const sorted = Array.from(trxHistoryMap.values()).sort((a, b) => a.issueNumber.localeCompare(b.issueNumber));
-            updateLast7Balls(sorted);
-            analyzeAllBSPatternsOriginalLogic();
             progressEl.style.display = 'none';
             statusEl.innerText = '✅ Ready';
+            const sorted = Array.from(trxHistoryMap.values()).sort((a, b) =>
+                String(a.issueNumber).localeCompare(String(b.issueNumber))
+            );
+            if (sorted.length) updateLast7Balls(sorted);
+            calculate1500CountAndRatio(sorted);
+            analyzeAllBSPatternsOriginalLogic();
+            analyzeBSPatternPredictionFixed7L();
         } catch (e) {
             statusEl.innerText = '⚠️ History load error';
         }
-    }
-
-    async function executeBetPlacement({ betType, baseAmount, multiplier = 1 }) {
-        const nextPeriod = document.getElementById('nextPeriodDisplay').innerText;
-        if (!authToken) return { success: false, message: "⚠️ Token မရှိပါ။" };
-        if (!nextPeriod || nextPeriod === "--") return { success: false, message: "⚠️ Period မရရှိသေးပါ။" };
-
-        const totalAmount = (parseInt(baseAmount, 10) || 100) * (parseInt(multiplier, 10) || 1);
-        if (totalAmount > localBalance) return { success: false, message: `⚠️ Balance မလောက်ပါ။ လက်ကျန်: ${localBalance.toFixed(2)}` };
-
-        const selectType = betType === 'BIG' ? 13 : 14;
-        try {
-            const payload = {
-                typeId: 13, issuenumber: nextPeriod, language: 7, gameType: 2,
-                amount: 100, betCount: totalAmount / 100, selectType,
-                random: CryptoJS.lib.WordArray.random(16).toString(CryptoJS.enc.Hex)
-            };
-            payload.signature = generateSignature(payload);
-            payload.timestamp = Math.floor(Date.now() / 1000);
-
-            const res = await fetch(API_BASE + "GameTrxBetting", {
-                method: 'POST', headers: apiHeaders(), body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            if (data.code !== 0) return { success: false, message: `❌ လောင်းမှု မအောင်မြင်ပါ: ${data.msg || 'Unknown'}` };
-
-            addBetHistory({ period: nextPeriod, type: betType, amount: totalAmount, status: 'pending', result: null, number: null, winAmount: null });
-            pendingBet = { type: betType, amount: totalAmount, period: nextPeriod };
-
-            localBalance -= totalAmount;
-            document.getElementById('balanceAmount').innerText = localBalance.toFixed(2);
-            await refreshBalance();
-            return { success: true, nextPeriod, totalAmount, betType };
-        } catch (e) {
-            return { success: false, message: `⚠️ Error: ${e.message}` };
-        }
-    }
-
-    function addBetHistory(entry) {
-        betHistory.unshift(entry);
-        if (betHistory.length > 100) betHistory = betHistory.slice(0, 100);
-        localStorage.setItem(STORAGE_HISTORY, JSON.stringify(betHistory));
-        renderHistory();
-    }
-
-    function updateBetHistory(period, result, number) {
-        for (const h of betHistory) {
-            if (h.period === period && h.status === 'pending') {
-                h.result = result; h.number = number;
-                h.winAmount = h.type === result ? (h.amount * 1.96) : -h.amount;
-                h.status = h.winAmount > 0 ? 'win' : 'lose';
-                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(betHistory));
-                renderHistory();
-                break;
-            }
-        }
-    }
-
-    function renderHistory() {
-        const container = document.getElementById('historyList');
-        if (!container) return;
-        if (!betHistory.length) {
-            container.innerHTML = '<div class="history-empty">No betting history yet.</div>';
-            return;
-        }
-        container.innerHTML = betHistory.map(h => {
-            const typeCls = h.type === 'BIG' ? 'big' : 'small';
-            const statusLabel = h.status === 'pending' ? '⏳ Pending' : (h.status === 'win' ? '✅ Win' : '❌ Lose');
-            const amtDisplay = h.status === 'pending' ? `-${h.amount}` : (h.status === 'win' ? `+${h.winAmount.toFixed(2)}` : `${h.winAmount.toFixed(2)}`);
-            return `<div class="history-item" style="border-left-color:${h.type==='BIG'?'#dc2626':'#16a34a'}">
-                <span class="h-period">${h.period}</span>
-                <span class="h-type ${typeCls}">${h.type}</span>
-                <span class="h-amount">${amtDisplay}</span>
-                <span class="h-status ${h.status}">${statusLabel}</span>
-            </div>`;
-        }).join('');
-    }
-
-    function showResultPopup(period, number, result, betType, totalBetAmount) {
-        const popup = document.getElementById('resultPopup');
-        const isWin = result === betType;
-        document.getElementById('resultStatus').innerText = isWin ? '✅ အနိုင်ရရှိပါသည်' : '❌ အရှုံးပေါ်ပါသည်';
-        document.getElementById('resultStatus').style.color = isWin ? '#4ade80' : '#f87171';
-        document.getElementById('resultNumberDisplay').innerText = number;
-        const badge = document.getElementById('resultColorBadge');
-        badge.innerText = number >= 5 ? "BIG" : "SMALL";
-        badge.style.background = number >= 5 ? "#dc2626" : "#16a34a";
-        badge.style.color = "#fff";
-        document.getElementById('resultTitle').innerText = result;
-        document.getElementById('resultPeriod').innerText = `Period: ${period}`;
-        const winAmount = isWin ? (totalBetAmount * 1.96) : -totalBetAmount;
-        const bc = document.getElementById('resultBalanceChange');
-        bc.innerText = `${isWin?'+':''}${winAmount.toFixed(2)} ကျပ်`;
-        bc.style.color = isWin ? '#facc15' : '#f87171';
-        popup.style.display = 'block';
-    }
-
-    function openBetModal(selectType) {
-        if (bettingLocked) return;
-        currentSelectedType = selectType;
-        const header = document.getElementById('modalHeaderType');
-        header.innerText = selectType === 13 ? "BET BIG" : "BET SMALL";
-        header.className = "modal-header-type " + (selectType === 13 ? "big" : "small");
-        document.getElementById('betModalOverlay').classList.add('active');
-    }
-
-    function closeBetModal() {
-        document.getElementById('betModalOverlay').classList.remove('active');
-    }
-
-    function updateTotalBetDisplay() {
-        const val = parseInt(document.getElementById('multValueInput').value) || 1;
-        const selected = document.querySelector('.amount-btn.selected');
-        const base = selected ? parseInt(selected.dataset.amount) : 100;
-        document.getElementById('totalBetDisplay').innerText = `${(base * val).toLocaleString()} ကျပ်`;
     }
 
     function updateTimer() {
@@ -870,7 +1133,6 @@
         const mt = getMyanmarTime();
         const remain = Math.max(0, nextPeriodTimestamp - mt.getTime());
         const secsTotal = Math.floor(remain / 1000);
-
         const el = document.getElementById('countdownTimer');
         const bar = document.getElementById('timerProgressBar');
         if (el) {
@@ -893,8 +1155,6 @@
             document.getElementById('betBigBtn').disabled = false;
             document.getElementById('betSmallBtn').disabled = false;
         }
-
-        if (remain <= 500) fetchTRXData();
     }
 
     function startChartLoop() {
@@ -905,25 +1165,182 @@
         fetchTRXData();
     }
 
+    function openBetModal(selectType) {
+        if (bettingLocked) return;
+        currentSelectedType = selectType;
+        const header = document.getElementById('modalHeaderType');
+        header.innerText = selectType === 13 ? "BET BIG" : "BET SMALL";
+        header.className = "modal-header-type " + (selectType === 13 ? "big" : "small");
+        document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+        document.querySelector('.amount-btn[data-amount="100"]')?.classList.add('selected');
+        document.getElementById('multValueInput').value = '1';
+        document.querySelectorAll('.mult-preset').forEach(p => p.classList.remove('active'));
+        document.querySelector('.mult-preset[data-mult="1"]')?.classList.add('active');
+        updateTotalBetDisplay();
+        document.getElementById('betModalOverlay').classList.add('active');
+    }
+
+    function closeBetModal() {
+        document.getElementById('multValueInput').blur();
+        document.getElementById('betModalOverlay').classList.remove('active');
+    }
+
+    function updateTotalBetDisplay() {
+        const val = parseInt(document.getElementById('multValueInput').value);
+        if (isNaN(val) || val < 1) {
+            document.getElementById('totalBetDisplay').innerText = '0 ကျပ်';
+            return;
+        }
+        const selected = document.querySelector('.amount-btn.selected');
+        const base = selected ? parseInt(selected.dataset.amount) : 100;
+        document.getElementById('totalBetDisplay').innerText = `${(base * val).toLocaleString()} ကျပ်`;
+        document.querySelectorAll('.mult-preset').forEach(p => p.classList.remove('active'));
+        document.querySelector(`.mult-preset[data-mult="${val}"]`)?.classList.add('active');
+    }
+
+    function normalizeBetPayload(totalAmount) {
+        const safe = Math.max(100, parseInt(totalAmount, 10) || 0);
+        const rounded = Math.ceil(safe / 100) * 100;
+        return { amount: 100, betCount: rounded / 100, totalAmount: rounded };
+    }
+
+    async function executeBetPlacement({ betType, baseAmount, multiplier = 1 }) {
+        const nextPeriod = document.getElementById('nextPeriodDisplay').innerText;
+        if (!authToken) return { success: false, message: "⚠️ Token မရှိပါ။" };
+        if (!nextPeriod || nextPeriod === "--") return { success: false, message: "⚠️ Period မရရှိသေးပါ။" };
+
+        const safeBase = Math.max(1, parseInt(baseAmount, 10) || 0);
+        const safeMult = Math.max(1, parseInt(multiplier, 10) || 0);
+        const norm = normalizeBetPayload(safeBase * safeMult);
+        const totalAmount = norm.totalAmount;
+
+        if (totalAmount > localBalance) {
+            return { success: false, message: `⚠️ Balance မလောက်ပါ။ လက်ကျန်: ${localBalance.toFixed(2)}` };
+        }
+
+        const selectType = betType === 'BIG' ? 13 : 14;
+        try {
+            const payload = buildSignedPayload({
+                typeId: 13, issuenumber: nextPeriod, language: 7, gameType: 2,
+                amount: norm.amount, betCount: norm.betCount, selectType
+            });
+            const res = await fetch(API_BASE + "GameTrxBetting", { method: 'POST', headers: apiHeaders(), body: JSON.stringify(payload) });
+            const data = await res.json();
+
+            if (data.code !== 0) return { success: false, message: `❌ လောင်းမှု မအောင်မြင်ပါ: ${data.msg || 'Unknown'}` };
+
+            addBetHistory({ period: nextPeriod, type: betType, amount: totalAmount, status: 'pending', result: null, number: null, winAmount: null });
+            if (pendingBet && pendingBet.period === nextPeriod) pendingBet.amount += totalAmount;
+            else pendingBet = { type: betType, amount: totalAmount, period: nextPeriod };
+
+            localBalance -= totalAmount;
+            document.getElementById('balanceAmount').innerText = localBalance.toFixed(2);
+            await refreshBalance();
+            return { success: true, nextPeriod, totalAmount, betType };
+        } catch (e) {
+            return { success: false, message: `⚠️ Error: ${e.message}` };
+        }
+    }
+
+    async function confirmAndExecuteBet() {
+        const input = document.getElementById('multValueInput');
+        const mult = parseInt(input.value.trim());
+        if (isNaN(mult) || mult < 1) {
+            showToast('⚠️ ကျေးဇူးပြု၍ မြှောက်ကိန်း ထည့်ပါ');
+            input.focus();
+            return;
+        }
+        const selected = document.querySelector('.amount-btn.selected');
+        const base = selected ? parseInt(selected.dataset.amount) : 100;
+        const betType = currentSelectedType === 13 ? 'BIG' : 'SMALL';
+        closeBetModal();
+        const res = await executeBetPlacement({ betType, baseAmount: base, multiplier: mult });
+        if (res.success) {
+            showSuccessToast(`✅ အောင်မြင်ပါသည်\nPeriod: ${res.nextPeriod}\n${betType}: ${base} × ${mult} = ${res.totalAmount} ကျပ်`);
+        } else {
+            showToast(res.message);
+        }
+    }
+
+    function addBetHistory(entry) {
+        betHistory.unshift(entry);
+        if (betHistory.length > 100) betHistory = betHistory.slice(0, 100);
+        localStorage.setItem(STORAGE_HISTORY, JSON.stringify(betHistory));
+        renderHistory();
+    }
+
+    function updateBetHistory(period, result, number) {
+        for (const h of betHistory) {
+            if (String(h.period) === String(period) && h.status === 'pending') {
+                h.result = result;
+                h.number = number;
+                h.winAmount = h.type === result ? (h.amount * 1.96) : -h.amount;
+                h.status = h.winAmount > 0 ? 'win' : 'lose';
+                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(betHistory));
+                renderHistory();
+                break;
+            }
+        }
+    }
+
+    function loadBetHistory() {
+        try { betHistory = JSON.parse(localStorage.getItem(STORAGE_HISTORY)) || []; } catch (e) { betHistory = []; }
+    }
+
+    function renderHistory() {
+        const container = document.getElementById('historyList');
+        if (!container) return;
+        if (!betHistory.length) {
+            container.innerHTML = '<div class="history-empty">No betting history yet.</div>';
+            return;
+        }
+        container.innerHTML = betHistory.map(h => {
+            const typeCls = h.type === 'BIG' ? 'big' : 'small';
+            const statusLabel = h.status === 'pending' ? '⏳ Pending' : (h.status === 'win' ? '✅ Win' : '❌ Lose');
+            const amtDisplay = h.status === 'pending' ? `-${h.amount}` : (h.status === 'win' ? `+${h.winAmount.toFixed(2)}` : `${h.winAmount.toFixed(2)}`);
+            return `<div class="history-item" style="border-left-color:${h.type === 'BIG' ? '#dc2626' : '#16a34a'}">
+                <span class="h-period">${h.period}</span>
+                <span class="h-type ${typeCls}">${h.type}</span>
+                <span class="h-amount">${amtDisplay}</span>
+                <span class="h-status ${h.status}">${statusLabel}</span>
+            </div>`;
+        }).join('');
+    }
+
     window.addEventListener('load', () => {
         try {
-            const stored = JSON.parse(localStorage.getItem(STORAGE_LOGIN));
-            if (stored?.username) document.getElementById('loginUsername').value = stored.username;
-            if (stored?.password) document.getElementById('loginPassword').value = stored.password;
+            const stored = localStorage.getItem(STORAGE_LOGIN);
+            if (stored) {
+                const p = JSON.parse(stored);
+                if (p.username) document.getElementById('loginUsername').value = p.username;
+                if (p.password) document.getElementById('loginPassword').value = p.password;
+            }
         } catch (e) {}
-
-        try { betHistory = JSON.parse(localStorage.getItem(STORAGE_HISTORY)) || []; } catch (e) { betHistory = []; }
+        loadBetHistory();
         renderHistory();
 
         const phoneEl = document.getElementById('loginUsername');
-        if (phoneEl && !phoneEl.value) phoneEl.value = '95';
+        if (phoneEl) {
+            if (!phoneEl.value) phoneEl.value = '95';
+            phoneEl.addEventListener('input', () => {
+                phoneEl.value = (phoneEl.value || '').replace(/[^0-9]/g, '');
+                if (!phoneEl.value.startsWith('95')) phoneEl.value = '95' + phoneEl.value.replace(/^0+/, '');
+            });
+        }
 
         document.getElementById('loginBtn').onclick = async () => {
             const u = document.getElementById('loginUsername').value.trim();
             const p = document.getElementById('loginPassword').value.trim();
-            if (!u || !p) { document.getElementById('loginError').innerText = 'Username/Password ထည့်ပါ'; return; }
+            if (!u || !p) {
+                document.getElementById('loginError').innerText = 'Username/Password ထည့်ပါ';
+                return;
+            }
             await performLogin(u, p);
         };
+
+        document.getElementById('loginPassword').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('loginBtn').click();
+        });
 
         document.getElementById('betBigBtn').onclick = () => openBetModal(13);
         document.getElementById('betSmallBtn').onclick = () => openBetModal(14);
@@ -935,9 +1352,8 @@
                 updateTotalBetDisplay();
             };
         });
-        document.querySelector('.amount-btn[data-amount="100"]')?.classList.add('selected');
 
-        document.getElementById('multValueInput').addEventListener('input', function() {
+        document.getElementById('multValueInput').addEventListener('input', function () {
             this.value = this.value.replace(/[^0-9]/g, '');
             updateTotalBetDisplay();
         });
@@ -957,29 +1373,14 @@
         };
 
         document.querySelectorAll('.mult-preset').forEach(preset => {
-            preset.onclick = function() {
+            preset.onclick = function () {
                 document.getElementById('multValueInput').value = this.dataset.mult;
                 updateTotalBetDisplay();
             };
         });
 
         document.getElementById('modalCancelBtn').onclick = closeBetModal;
-        document.getElementById('modalConfirmBtn').onclick = async () => {
-            const inp = document.getElementById('multValueInput');
-            const mult = parseInt(inp.value.trim());
-            if (isNaN(mult) || mult < 1) { showToast(); return; }
-            const selected = document.querySelector('.amount-btn.selected');
-            const base = selected ? parseInt(selected.dataset.name) || 100 : 100;
-            closeBetModal();
-
-            const betType = currentSelectedType === 13 ? 'BIG' : 'SMALL';
-            const res = await executeBetPlacement({ betType, baseAmount: base, multiplier: mult });
-            if (res.success) {
-                showSuccessToast(`✅ အောင်မြင်ပါသည်\nPeriod: ${res.nextPeriod}\n${betType}: ${res.totalAmount} ကျပ်`);
-            } else {
-                showToast(res.message);
-            }
-        };
+        document.getElementById('modalConfirmBtn').onclick = confirmAndExecuteBet;
 
         document.getElementById('historyToggleBtn').onclick = () => {
             document.getElementById('historyPanel').classList.toggle('active');
