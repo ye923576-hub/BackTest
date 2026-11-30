@@ -96,11 +96,17 @@
         .lrb-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
         .lrb-title { font-size:0.82rem; font-weight:800; color:#facc15; display:flex; align-items:center; gap:5px; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
         .lrb-badge { background:rgba(255,255,255,0.2); color:#fff; font-size:0.62rem; font-weight:800; padding:1px 6px; border-radius:4px; }
-        .lrb-balls-row { display:flex; justify-content:center; align-items:center; gap:6px; }
+        .lrb-balls-row { display:flex; justify-content:center; align-items:center; gap:1px; flex-wrap:nowrap; }
         .res-ball {
-            width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-            font-size:1.05rem; font-weight:900; color:#fff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 2px 2px 4px rgba(255,255,255,0.4), inset -2px -2px 4px rgba(0,0,0,0.4);
+            width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+            overflow:hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            background: transparent;
+            flex-shrink: 0;
+        }
+        .res-ball img {
+            width:100%; height:100%; object-fit:cover; border-radius:50%;
+            display:block;
         }
         .res-ball.red { background: radial-gradient(circle at 35% 35%, #f87171, #dc2626); }
         .res-ball.blue { background: radial-gradient(circle at 35% 35%, #60a5fa, #2563eb); }
@@ -227,14 +233,14 @@
             background: linear-gradient(145deg, #182238, #121929);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
-            padding: 8px 10px;
+            padding: 6px 8px;
             box-shadow: 4px 4px 12px rgba(0,0,0,0.4), -2px -2px 8px rgba(255,255,255,0.03);
             margin-bottom: 10px;
         }
-        .bs-ratio-header { font-size:0.8rem; font-weight:800; color:#facc15; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
-        .bs-ratio-header small { color:#94a3b8; font-weight:700; font-size:0.68rem; font-family:monospace; }
-        .bs-ratio-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-        .bs-box { border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:5px; transition: transform 0.2s; cursor:pointer; }
+        .bs-ratio-header { font-size:0.75rem; font-weight:800; color:#facc15; display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
+        .bs-ratio-header small { color:#94a3b8; font-weight:700; font-size:0.62rem; font-family:monospace; }
+        .bs-ratio-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+        .bs-box { border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:3px; transition: transform 0.2s; cursor:pointer; }
         .bs-box:active { transform: scale(0.97); }
         .bs-box.disabled { opacity: 0.35; cursor: not-allowed; filter: grayscale(1); }
         .bs-box-big {
@@ -248,11 +254,11 @@
             box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4), inset 2px 2px 4px rgba(255,255,255,0.3);
         }
         .bs-box.active-signal { box-shadow:0 0 12px rgba(250,204,21,0.8), inset 2px 2px 5px rgba(255,255,255,0.3); border-color:#facc15; }
-        .bs-box-top { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:0.88rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
-        .bs-box-count { font-size:0.7rem; color:#e2e8f0; font-family:monospace; font-weight:700; }
-        .bs-box-bar { width:100%; height:6px; background:rgba(0,0,0,0.4); border-radius:8px; overflow:hidden; box-shadow:inset 1px 1px 3px rgba(0,0,0,0.6); }
-        .bs-box-fill-big { height:100%; width:0%; background:linear-gradient(90deg, #f87171, #ffedd5); border-radius:8px; transition:width 0.4s ease; }
-        .bs-box-fill-small { height:100%; width:0%; background:linear-gradient(90deg, #4ade80, #dcfce7); border-radius:8px; transition:width 0.4s ease; }
+        .bs-box-top { display:flex; justify-content:space-between; align-items:center; font-weight:900; font-size:0.78rem; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.4); }
+        .bs-box-count { font-size:0.62rem; color:#e2e8f0; font-family:monospace; font-weight:700; }
+        .bs-box-bar { width:100%; height:4px; background:rgba(0,0,0,0.4); border-radius:6px; overflow:hidden; box-shadow:inset 1px 1px 3px rgba(0,0,0,0.6); }
+        .bs-box-fill-big { height:100%; width:0%; background:linear-gradient(90deg, #f87171, #ffedd5); border-radius:6px; transition:width 0.4s ease; }
+        .bs-box-fill-small { height:100%; width:0%; background:linear-gradient(90deg, #4ade80, #dcfce7); border-radius:6px; transition:width 0.4s ease; }
 
         .bet-modal-overlay, .history-panel, #loginOverlay {
             position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px);
@@ -514,18 +520,21 @@
                         <div class="lrb-header">
                             <div class="lrb-title">
                                 <i class="fa-solid fa-clock-rotate-left"></i>
-                                <span>GAME LAST RESULT (7 Results)</span>
+                                <span>GAME LAST RESULT (10 Results)</span>
                             </div>
                             <span class="lrb-badge">AUTO</span>
                         </div>
                         <div class="lrb-balls-row" id="last7BallsRow">
-                            <div class="res-ball red">-</div>
-                            <div class="res-ball blue">-</div>
-                            <div class="res-ball blue">-</div>
-                            <div class="res-ball red">-</div>
-                            <div class="res-ball blue">-</div>
-                            <div class="res-ball red">-</div>
-                            <div class="res-ball blue">-</div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
+                            <div class="res-ball"><img src="" alt="-"></div>
                         </div>
                     </div>
 
@@ -549,7 +558,7 @@
                         <div class="ai-card-header">
                             <div class="ai-card-title">
                                 <i class="fa-solid fa-robot"></i>
-                                <span>Multi-Pattern AI (2L - 7L) & Max Lose</span>
+                                <span>Multi-Pattern AI (4L - 10L) & Max Lose</span>
                             </div>
                         </div>
                         <div class="multi-pattern-list" id="multiPatternList"></div>
@@ -562,7 +571,7 @@
                         <div class="bs-ratio-grid">
                             <div class="bs-box bs-box-big" id="bigRatioBox" onclick="openBetModal(13)">
                                 <div class="bs-box-top">
-                                    <span>BIG <i class="fa-solid fa-hand-pointer" style="font-size:0.7rem;"></i></span>
+                                    <span>BIG <i class="fa-solid fa-hand-pointer" style="font-size:0.65rem;"></i></span>
                                     <span id="bigPctText">0%</span>
                                 </div>
                                 <div class="bs-box-count" id="bigCountText">Count: 0</div>
@@ -572,7 +581,7 @@
                             </div>
                             <div class="bs-box bs-box-small" id="smallRatioBox" onclick="openBetModal(14)">
                                 <div class="bs-box-top">
-                                    <span>SMALL <i class="fa-solid fa-hand-pointer" style="font-size:0.7rem;"></i></span>
+                                    <span>SMALL <i class="fa-solid fa-hand-pointer" style="font-size:0.65rem;"></i></span>
                                     <span id="smallPctText">0%</span>
                                 </div>
                                 <div class="bs-box-count" id="smallCountText">Count: 0</div>
@@ -755,8 +764,8 @@
             String(a.issueNumber).localeCompare(String(b.issueNumber))
         );
 
-        if (records.length < 15) {
-            container.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:0.72rem;padding:6px;">Data စုဆောင်းနေဆဲပါ... (${records.length}/15)</div>`;
+        if (records.length < 10) {
+            container.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:0.72rem;padding:6px;">Data စုဆောင်းနေဆဲပါ... (${records.length}/10)</div>`;
             return;
         }
 
@@ -768,7 +777,7 @@
         });
 
         let htmlContent = '';
-        for (let selectedPatternLen = 2; selectedPatternLen <= 7; selectedPatternLen++) {
+        for (let selectedPatternLen = 4; selectedPatternLen <= 10; selectedPatternLen++) {
             if (sequence.length <= selectedPatternLen + 5) continue;
 
             let currentPat = "";
@@ -1005,14 +1014,28 @@
         } catch (e) {}
     }
 
+    const BALL_IMGS = [
+            'https://i.ibb.co/TxwxYKfJ/Picsart-26-06-03-08-43-45-886.png',
+            'https://i.ibb.co/FbkMJ6Pr/Picsart-26-06-03-08-43-59-778.png',
+            'https://i.ibb.co/0VCnnNpf/Picsart-26-06-03-08-44-09-022.png',
+            'https://i.ibb.co/0yTs5ktC/Picsart-26-06-03-08-44-18-798.png',
+            'https://i.ibb.co/DPkDXNdv/Picsart-26-06-03-08-44-27-406.png',
+            'https://i.ibb.co/Psvp30gR/Picsart-26-06-03-08-44-36-823.png',
+            'https://i.ibb.co/gM8cwQdr/Picsart-26-06-03-08-44-46-733.png',
+            'https://i.ibb.co/8n1tDGsv/Picsart-26-06-03-08-44-55-679.png',
+            'https://i.ibb.co/jPVpJFWP/Picsart-26-06-03-08-45-04-250.png',
+            'https://i.ibb.co/ynn8BLQ5/Picsart-26-06-03-08-45-12-589.png',
+        ];
+
     function updateLast7Balls(games) {
         if (!games || games.length === 0) return;
-        const last7 = games.slice(-7);
+        const last10 = games.slice(-10);
         const container = document.getElementById('last7BallsRow');
         let html = '';
-        last7.forEach(g => {
+        last10.forEach(g => {
             const num = parseInt(g.number, 10);
-            html += `<div class="res-ball ${num >= 5 ? 'red' : 'blue'}">${num}</div>`;
+            const imgSrc = (num >= 0 && num <= 9) ? BALL_IMGS[num] : '';
+            html += `<div class="res-ball"><img src="${imgSrc}" alt="${num}"></div>`;
         });
         container.innerHTML = html;
     }
@@ -1290,6 +1313,7 @@
         const phoneEl = document.getElementById('loginUsername');
         if (phoneEl) {
             if (!phoneEl.value) phoneEl.value = '95';
+            phoneEl.phoneEl?.addEventListener?.('input', () => {});
             phoneEl.addEventListener('input', () => {
                 phoneEl.value = (phoneEl.value || '').replace(/[^0-9]/g, '');
                 if (!phoneEl.value.startsWith('95')) phoneEl.value = '95' + phoneEl.value.replace(/^0+/, '');
@@ -1345,6 +1369,7 @@
         });
 
         document.getElementById('modalCancelBtn').onclick = closeBetModal;
+        document.getElementById('modalConfirmBtn').onload = () => {};
         document.getElementById('modalConfirmBtn').onclick = confirmAndExecuteBet;
 
         document.getElementById('historyToggleBtn').onclick = () => {
