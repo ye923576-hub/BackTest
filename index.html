@@ -356,19 +356,6 @@
             font-family:'Fredoka',sans-serif; box-shadow:inset 2px 2px 4px rgba(0,0,0,0.04);
         }
         .login-card input:focus { border-color:#5B9BD5; box-shadow:0 0 0 3px rgba(91,155,213,0.25); }
-        .platform-selector { display:flex; gap:6px; margin:8px 0 4px; flex-wrap:wrap; }
-        .platform-btn {
-            flex:1; min-width:90px; padding:9px 6px; border-radius:14px;
-            border:3px solid #E8D5B5; background:#fff; color:#8B7355;
-            font-weight:700; font-size:0.68rem; cursor:pointer; text-align:center;
-            font-family:'Fredoka',sans-serif; transition:0.15s; box-shadow:2px 2px 0 #E8D5B5;
-        }
-        .platform-btn.active {
-            background:#5B9BD5; border-color:#3A7CA5; color:#fff; box-shadow:2px 3px 0 #2E5A7A;
-        }
-        .platform-btn[data-platform="6LOTTERY"].active { background:#E74C3C; border-color:#C0392B; box-shadow:2px 3px 0 #922B21; }
-        .platform-btn[data-platform="777BIGWIN"].active { background:#E67E22; border-color:#D35400; box-shadow:2px 3px 0 #A04000; }
-        .platform-btn[data-platform="CKLOTTERY"].active { background:#5B9BD5; border-color:#3A7CA5; box-shadow:2px 3px 0 #2E5A7A; }
         .login-btn {
             width:100%; margin-top:14px; padding:13px;
             background: linear-gradient(145deg, #5B9BD5, #3A7CA5);
@@ -582,13 +569,7 @@
     <div id="loginOverlay" class="active">
         <div class="login-card">
             <h2>🐱 TOM & JERRY AI</h2>
-            <p>Platform ရွေးပြီး Login ဝင်ပါ (TRX 1Min)</p>
-            <label>🌐 Platform</label>
-            <div class="platform-selector" id="platformSelector">
-                <button type="button" class="platform-btn" data-platform="6LOTTERY">6LOTTERY</button>
-                <button type="button" class="platform-btn active" data-platform="777BIGWIN">777BIGWIN</button>
-                <button type="button" class="platform-btn" data-platform="CKLOTTERY">CKLOTTERY</button>
-            </div>
+            <p>777BIGWIN · TRX 1Min Login</p>
             <label>👤 Username (Phone)</label>
             <input type="text" id="loginUsername" placeholder="95xxxxxxxxx" inputmode="numeric" pattern="[0-9]*" autocomplete="tel">
             <label>🔑 Password</label>
@@ -675,7 +656,7 @@
         <div class="chart-fullscreen">
             <div class="chart-header">
                 <div class="header-left-zone">
-                    <div class="chart-title"><i class="fa-solid fa-cat" style="color:#ff0000;"></i> <span id="headerTitle">TOM & JERRY TRX</span></div>
+                    <div class="chart-title"><i class="fa-solid fa-cat" style="color:#ff0000;"></i> <span id="headerTitle">777BIGWIN TRX</span></div>
                     <div class="balance-display" id="balanceDisplay" style="display:none;">
                         <i class="fa-solid fa-wallet"></i>
                         <span class="balance-amount" id="balanceAmount">0.00</span> ကျပ်
@@ -801,19 +782,9 @@
         </div>
     </div>
 <script>
-    const PLATFORMS = {
-        "6LOTTERY": "https://6lotteryapi.com/api/webapi/",
-        "777BIGWIN": "https://api.bigwinqaz.com/api/webapi/",
-        "CKLOTTERY": "https://ckygjf6r.com/api/webapi/"
-    };
-    const PLATFORM_ORIGINS = {
-        "6LOTTERY": "https://6lottery.com",
-        "777BIGWIN": "https://777bigwin.com",
-        "CKLOTTERY": "https://cklottery.com"
-    };
-    let selectedPlatform = "777BIGWIN";
-    let API_BASE = PLATFORMS[selectedPlatform];
-    let API_ORIGIN = PLATFORM_ORIGINS[selectedPlatform];
+    const selectedPlatform = "777BIGWIN";
+    const API_BASE = "https://api.bigwinqaz.com/api/webapi/";
+    const API_ORIGIN = "https://777bigwin.com";
     const STORAGE_HISTORY = "trx_bet_history_terminator";
     const STORAGE_LOGIN = "trx_last_login_terminator";
     const MYANMAR_OFFSET = 6.5 * 60 * 60 * 1000;
@@ -822,14 +793,6 @@
     let betHistory = [], trxHistoryMap = new Map(), lastCountdownSec = -1, audioCtx = null;
     let predictionMode = "BS"; // "BS" or "NUMBER"
 
-    function setPlatform(name) {
-        if (!PLATFORMS[name]) return;
-        selectedPlatform = name;
-        API_BASE = PLATFORMS[name];
-        API_ORIGIN = PLATFORM_ORIGINS[name] || "https://777bigwin.com";
-        const titleEl = document.getElementById('headerTitle');
-        if (titleEl) titleEl.innerText = name + " TRX";
-    }
     function getMyanmarTime() {
         const now = new Date();
         const utc = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -1331,7 +1294,7 @@
         return payload;
     }
     function getApiHeaders(extra={}) {
-        const origin = API_ORIGIN || PLATFORM_ORIGINS[selectedPlatform] || "https://777bigwin.com";
+        const origin = API_ORIGIN || "https://777bigwin.com";
         return {
             'Content-Type':'application/json;charset=UTF-8',
             'Accept':'application/json, text/plain, */*',
@@ -1346,8 +1309,7 @@
         const progressEl = document.getElementById('loadingProgress');
         const errorEl = document.getElementById('loginError');
         const loginBtn = document.getElementById('loginBtn');
-        setPlatform(selectedPlatform || "777BIGWIN");
-        statusEl.innerText = '⏳ Login ဝင်နေသည်... (' + selectedPlatform + ')';
+        statusEl.innerText = '⏳ Login ဝင်နေသည်... (777BIGWIN)';
         progressEl.style.display = 'none'; errorEl.innerText = ''; loginBtn.disabled = true;
         try {
             const payload = buildSignedPayload({
@@ -1626,23 +1588,11 @@
                 const p = JSON.parse(stored);
                 if (p.username) document.getElementById('loginUsername').value = p.username;
                 if (p.password) document.getElementById('loginPassword').value = p.password;
-                if (p.platform && PLATFORMS[p.platform]) {
-                    setPlatform(p.platform);
-                    document.querySelectorAll('.platform-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.platform===p.platform));
-                }
+
             }
         } catch(e){}
         loadBetHistory(); renderHistory();
-        document.querySelectorAll('.platform-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.platform-btn').forEach(b=>b.classList.remove('active'));
-                this.classList.add('active');
-                setPlatform(this.dataset.platform);
-                document.getElementById('loginStatus').innerText = 'Platform: '+selectedPlatform;
-                document.getElementById('loginError').innerText = '';
-            });
-        });
-        setPlatform(selectedPlatform||'777BIGWIN');
+
         const phoneEl = document.getElementById('loginUsername');
         if (phoneEl) {
             if (!phoneEl.value) phoneEl.value = '95';
